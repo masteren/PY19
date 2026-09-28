@@ -22,7 +22,7 @@
 # [利用書式]
 # MyClass.method_name()   # 呼び出しにインスタンス変数は不要。※クラスの持ち物なので。
 
-class User:
+class User1:
     def i_method(self):
         print(1)
     @classmethod
@@ -30,9 +30,9 @@ class User:
         print(2)
 
 # クラスメソッドはインスタンス不要で呼べる。
-User.c_method()
+User1.c_method()
 # User.i_method() できない
-user = User()
+user = User1()
 user.i_method()
 
 user.c_method()
