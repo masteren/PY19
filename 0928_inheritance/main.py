@@ -68,9 +68,9 @@ class H:
     def h(self):
         print('h')
 
-class G(H):
+class I(H):
     # 同一メソッドを再度定義すれば、オーバーライドとなる
     def a(self):
         print('g')
-g = G()
+g = I()
 g.h()
