@@ -15,7 +15,7 @@ for i, s in enumerate(slimes, 1):
     print(f"No.{i}:{s.mark}")
 
 # 正規化
-while 1:
+while True:
     print("[Bet]")
     bet = input("No:")
     if re.match(r"^[0-9０-９]+$", bet) and 1 <= int(bet) <= len(slimes):
