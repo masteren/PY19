@@ -8,6 +8,7 @@ from sqlalchemy import (
     or_,
     asc,
     desc,
+    update,
     delete,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
@@ -117,3 +118,52 @@ with Session(engine) as session:
     users = session.scalars(select(User).where(or_(User.id == 1, User.id == 3, User.id == 10))).all()
     for user in users:
         print(user.id, user.name, user.age, user.address)
+
+    # or_()でin
+    ids = [2, 3, 10]
+    users = session.scalars(select(User).where(User.id.in_(ids))).all()
+    for user in users:
+        print(user.id, user.name, user.age, user.address)
+
+    # orderby_by()で並び替え。ASC(昇順)/DESC(降順)省略時はASC
+    users = session.scalars(select(User).order_by(User.id)).all()
+    for user in users:
+        print(user.id, user.name, user.age, user.address)
+
+    # where + order_by
+    users = session.scalars(select(User).where(User.id.in_(ids)).order_by(desc(User.id))).all()
+    for user in users:
+        print(user.id, user.name, user.age, user.address)
+
+# order_by キー複数指定は .order_by()の中でカンマ区切り列挙指定か、.order_by()の連続
+    users = session.scalars(select(User).order_by(User.address).order_by(desc(User.id))).all()
+    for user in users:
+        print(user.id, user.name, user.age, user.address)
+
+    # 更新
+    with Session(engine) as session:
+        # 主キー指定での絞り込みによる更新は、session.getが便利
+        user = session.get(User, 3)
+        if user:
+            user.address = '千葉'
+            session.commit()
+
+    # 複数行を一括更新したい場合はupdate()を使う
+    result = session.execute(update(User).where(22 <= User.age).values(name= 'c', address='埼玉'))
+    session.commit()
+
+    print(result.rowcount)# type: ignore
+
+    # 削除
+    with Session(engine) as session:
+        # session.getを用いて削除する
+        user = session.get(User, 5)
+        if user:
+            session.delete(user)
+            session.commit()
+
+    # 複数行を一括削除したい場合はdelete()を使う
+    result = session.execute(delete(User).where(or_(User.id == 7, User.id == 8)))
+    session.commit()
+
+    print(result.rowcount)# type: ignore
