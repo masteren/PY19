@@ -125,6 +125,27 @@ with Session(engine) as session:
     for user in users:
         print(user.id, user.name, user.age, user.address)
 
+    print("-------------------")
+    # .lik()であいまい検索
+    # where address like '%京%'
+    users = session.scalars(select(User).where(User.address.like("%京%"))).all()
+    for user in users:
+        print(user.id, user.name, user.age, user.address)
+
+    # .group_by()でグルーピング
+    stmt = (  # この小括弧で、複数行に分けて書ける
+        select(
+            User.address,
+            func.count().label('count'),
+        )
+        .group_by(User.address)
+        .having()
+    )
+    rows = session.execute(stmt).all()
+    for row in rows:
+        print(row.address, row.count)
+    print("-------------------")
+
     # orderby_by()で並び替え。ASC(昇順)/DESC(降順)省略時はASC
     users = session.scalars(select(User).order_by(User.id)).all()
     for user in users:
@@ -149,10 +170,13 @@ with Session(engine) as session:
             session.commit()
 
     # 複数行を一括更新したい場合はupdate()を使う
-    result = session.execute(update(User).where(22 <= User.age).values(name= 'c', address='埼玉'))
+    result = session.execute(update(User).values(name= 'c', address='埼玉').where(22 <= User.age))
     session.commit()
 
     print(result.rowcount)# type: ignore
+
+    # おまけ　ほとんどやらいない
+    # .session.scalarsで得た複数オブジェクトに対する更新処理も可能。下の削除も同様。
 
     # 削除
     with Session(engine) as session:
