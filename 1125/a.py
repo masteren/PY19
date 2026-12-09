@@ -15,7 +15,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 # engineの作成(DB接続の必要情報定義)
 engine = create_engine(
-    'sqlite:///1125/user3.db',
+    'sqlite:///1125/user.db',
     echo=True
 )
 
