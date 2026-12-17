@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>macro</title>
+</head>
+<body>
+    <h1>マクロ</h1>
+    <p>Jinjaで出力用の関数が定義できる。
+        同一の内容を複数個所に表示する場合、
+        １箇所にまとめることができる。
+        ※includeより小規模なコンポーネントと言える。
+    </p>
+
+    {% macro sample() %}
+    <h2>サンプル</h2>
+    <p>です。</p>
+    {% endmacro %}
+
+    {{sample()}}
+    {{sample()}}
+
+    {# 引数もOK #}
+    {% macro sample2(v) %}
+    <h2>サンプル2</h2>
+    <p>{{v}}</p>
+    {% endmacro %}
+
+    {{sample2(123)}}
+    {{sample2('abc')}}
+
+</body>
+</html>

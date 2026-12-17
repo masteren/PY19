@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>filter</title>
+</head>
+<body>
+    <h1>フィルター</h1>
+    <p><a href="https://jinja.palletsprojects.com/en/stable/templates/#builtin-filters">official</a></p>
+
+    <p>{{ 'abC' | upper }}</p>
+    <p>{{ 'abC' | lower }}</p>
+    <p>{{ 'abC' | capitalize }}</p>
+    <p>{{ 123 | abs }}</p>
+    <p>{{ -123 | abs }}</p>
+    <p>{{ age2 | default('null') }}</p>
+    <p>{{ 'abcdbcd' | replace('bc', 'xxx') }}</p>
+    <p>{{ colors | first }}</p>
+    <p>{{ colors | last }}</p>
+    <p>{{ colors | join }}</p>
+    <p>{{ colors | join('-') }}</p>
+    <p>{{ colors | length }}</p>
+    <p>{{ colors | random }}</p>
+    <p>{{ colors | sort }}</p>
+    <p>{{ '<h1>x</h1>' | safe }}</p>
+
+
+</body>
+</html>
